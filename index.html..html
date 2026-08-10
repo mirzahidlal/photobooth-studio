@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photobooth Studio Pro</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+    --pink:#ff1688;
+    --purple:#7b35ff;
+    --cyan:#00d9ff;
+    --bg:#080817;
+    --bg2:#171334;
+    --text:#fff;
+    --muted:#c7c7d5;
+    --glass:rgba(255,255,255,.09);
+    --border:rgba(255,255,255,.14);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    font-family:Poppins,Arial,sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 15% 15%,#35105a 0,transparent 30%),
+        linear-gradient(135deg,var(--bg),var(--bg2));
+    overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg-glow{
+    position:fixed;
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    filter:blur(110px);
+    opacity:.28;
+    z-index:-1;
+    pointer-events:none;
+}
+
+.glow1{
+    background:#ff0080;
+    top:-160px;
+    left:-120px;
+}
+
+.glow2{
+    background:#00d9ff;
+    right:-150px;
+    top:25%;
+}
+
+.glow3{
+    background:#7b35ff;
+    bottom:-180px;
+    left:35%;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.glass-nav{
+    background:rgba(8,8,23,.60);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar-brand{
+    letter-spacing:.5px;
+}
+
+.nav-link{
+    color:#eee!important;
+}
+
+.nav-link:hover{
+    color:var(--cyan)!important;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    padding:150px 0 90px;
+}
+
+.hero-badge{
+    background:rgba(255,255,255,.1);
+    border:1px solid var(--border);
+    padding:10px 15px;
+}
+
+.text-gradient{
+    background:linear-gradient(
+        90deg,
+        var(--pink),
+        var(--cyan)
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.hero-preview{
+    width:min(360px,90%);
+    aspect-ratio:1;
+    margin:auto;
+    border-radius:38px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.14),
+            rgba(255,255,255,.03)
+        );
+
+    border:1px solid var(--border);
+
+    box-shadow:
+        0 25px 70px #0008;
+
+    display:grid;
+    place-content:center;
+
+    font-size:32px;
+    font-weight:800;
+
+    animation:float 4s ease-in-out infinite;
+}
+
+.hero-preview i{
+    font-size:130px;
+    margin-bottom:15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--pink),
+            var(--cyan)
+        );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+@keyframes float{
+
+    50%{
+        transform:translateY(-12px);
+    }
+
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn{
+    border-radius:15px;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-primary{
+    border:0;
+
+    background:
+        linear-gradient(
+            45deg,
+            var(--pink),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 10px 30px #ff168833;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section{
+    position:relative;
+}
+
+.section-title{
+    font-weight:700;
+}
+
+.section-subtitle{
+    color:var(--muted);
+}
+
+/* =========================
+   CAMERA
+========================= */
+
+.camera-card{
+    position:relative;
+    overflow:hidden;
+
+    border-radius:28px;
+
+    border:1px solid var(--border);
+
+    background:#000;
+
+    box-shadow:
+        0 20px 60px #0008;
+}
+
+.camera-card video{
+    width:100%;
+    height:520px;
+
+    display:block;
+
+    object-fit:cover;
+
+    background:#000;
+
+    transform:scaleX(-1);
+}
+
+/* CAMERA STATUS */
+
+.camera-status{
+    position:absolute;
+
+    left:18px;
+    bottom:18px;
+
+    padding:8px 12px;
+
+    border-radius:99px;
+
+    background:#0008;
+
+    backdrop-filter:blur(10px);
+
+    font-size:12px;
+}
+
+.camera-status span:first-child{
+    display:inline-block;
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:#ffc107;
+
+    margin-right:7px;
+}
+
+.camera-status.ready span:first-child{
+    background:#00e676;
+
+    box-shadow:
+        0 0 10px #00e676;
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown{
+    position:absolute;
+
+    inset:0;
+
+    display:grid;
+
+    place-items:center;
+
+    font-size:130px;
+
+    font-weight:800;
+
+    z-index:9;
+
+    pointer-events:none;
+
+    text-shadow:
+        0 0 30px #fff,
+        0 0 60px var(--cyan);
+}
+
+/* =========================
+   FLASH
+========================= */
+
+.flash{
+    position:absolute;
+
+    inset:0;
+
+    background:white;
+
+    opacity:0;
+
+    z-index:10;
+
+    pointer-events:none;
+}
+
+.flash.active{
+    animation:flash .3s;
+}
+
+@keyframes flash{
+
+    0%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+    }
+
+}
+
+/* =========================
+   CONTROL PANEL
+========================= */
+
+.control-panel,
+.about-card{
+
+    padding:28px;
+
+    border-radius:28px;
+
+    background:var(--glass);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 20px 50px #0005;
+}
+
+.control-panel h4{
+    font-weight:700;
+}
+
+.form-label{
+    font-size:13px;
+    font-weight:600;
+}
+
+.form-control,
+.form-select{
+
+    background:
+        rgba(255,255,255,.09);
+
+    color:white;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:14px;
+
+    padding:11px 13px;
+}
+
+.form-control::placeholder{
+    color:#aaa;
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    background:
+        rgba(255,255,255,.13);
+
+    color:white;
+
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 0 .2rem #00d9ff22;
+}
+
+.form-select option{
+    color:#111;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.empty-result{
+    padding:60px 20px;
+    color:#aaa;
+}
+
+.empty-result i{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.photo-strip{
+
+    width:min(360px,95%);
+
+    margin:auto;
+
+    padding:16px;
+
+    border-radius:20px;
+
+    background:white;
+
+    box-shadow:
+        0 25px 70px #0008;
+
+    animation:pop .45s ease;
+}
+
+.photo-strip img{
+    width:100%;
+    display:block;
+    border-radius:12px;
+}
+
+.result-actions{
+    margin-top:12px;
+}
+
+@keyframes pop{
+
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-card p{
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.feature-list{
+    display:grid;
+    gap:12px;
+}
+
+.feature-list div{
+
+    padding:14px;
+
+    border-radius:15px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid var(--border);
+}
+
+.feature-list i{
+    width:28px;
+    color:var(--cyan);
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-content{
+
+    background:#17172b;
+
+    color:#fff;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:20px;
+}
+
+.modal-body img{
+    max-height:70vh;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    margin-top:50px;
+
+    border-top:
+        1px solid var(--border);
+
+    color:#aaa;
+
+    background:#0003;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+    .hero{
+        text-align:center;
+    }
+
+    .camera-card video{
+        height:420px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        padding-top:120px;
+    }
+
+    .display-3{
+        font-size:2.5rem;
+    }
+
+    .camera-card video{
+        height:340px;
+    }
+
+    .countdown{
+        font-size:85px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .display-3{
+        font-size:2rem;
+    }
+
+    .camera-card video{
+        height:260px;
+    }
+
+    .countdown{
+        font-size:65px;
+    }
+
+    .hero-preview i{
+        font-size:90px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+<div class="bg-glow glow3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#">
+<i class="fa-solid fa-camera-retro"></i>
+Photobooth Studio
+</a>
+
+<button
+class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div
+class="collapse navbar-collapse"
+id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#">
+Home
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#camera">
+Camera
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#gallery">
+Hasil
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#about">
+About
+</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="container">
+
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+
+<span class="badge rounded-pill hero-badge">
+✨ Web Photobooth Project
+</span>
+
+<h1 class="display-3 fw-bold mt-3">
+
+Create Your
+
+<span class="text-gradient">
+Memories
+</span>
+
+</h1>
+
+<p class="lead mt-4">
+
+Ambil foto langsung dari kamera,
+gunakan filter dan sticker,
+lalu buat photostrip yang siap diunduh.
+
+</p>
+
+<a
+href="#camera"
+class="btn btn-primary btn-lg px-4 mt-3">
+
+<i class="fa-solid fa-camera"></i>
+
+Mulai Foto
+
+</a>
+
+</div>
+
+
+<div class="col-lg-6 text-center">
+
+<div class="hero-preview">
+
+<i class="fa-solid fa-camera-retro"></i>
+
+<div>
+PHOTOBOOTH
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- CAMERA -->
+
+<section id="camera" class="py-5">
+
+<div class="container">
+
+<h2 class="section-title text-center">
+Studio Camera
+</h2>
+
+<p class="section-subtitle text-center">
+Izinkan akses kamera browser untuk memulai.
+</p>
+
+
+<div class="row g-4 mt-2">
+
+<!-- VIDEO -->
+
+<div class="col-lg-8">
+
+<div class="camera-card">
+
+<div
+id="countdown"
+class="countdown">
+</div>
+
+<div
+id="flash"
+class="flash">
+</div>
+
+<video
+id="video"
+autoplay
+playsinline
+muted>
+</video>
+
+<div class="camera-status">
+
+<span id="cameraDot"></span>
+
+<span id="cameraStatus">
+Menghubungkan kamera...
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CONTROL -->
+
+<div class="col-lg-4">
+
+<div class="control-panel">
+
+<h4 class="mb-4">
+
+<i class="fa-solid fa-sliders"></i>
+
+Control Panel
+
+</h4>
+
+
+<label class="form-label">
+Filter
+</label>
+
+<select
+id="filter"
+class="form-select mb-3">
+
+<option value="none">
+Original
+</option>
+
+<option value="grayscale(100%)">
+Black & White
+</option>
+
+<option value="sepia(100%)">
+Vintage
+</option>
+
+<option value="contrast(150%)">
+Cinema
+</option>
+
+<option value="brightness(120%)">
+Bright
+</option>
+
+<option value="saturate(200%)">
+Color Pop
+</option>
+
+<option value="hue-rotate(120deg)">
+Neon
+</option>
+
+<option value="blur(2px)">
+Dream
+</option>
+
+<option value="invert(100%)">
+Negative
+</option>
+
+</select>
+
+
+<label class="form-label">
+Sticker
+</label>
+
+<select
+id="sticker"
+class="form-select mb-3">
+
+<option value="">
+Tanpa Sticker
+</option>
+
+<option value="😎">
+😎 Cool
+</option>
+
+<option value="❤️">
+❤️ Love
+</option>
+
+<option value="👑">
+👑 Crown
+</option>
+
+<option value="⭐">
+⭐ Star
+</option>
+
+<option value="🎉">
+🎉 Party
+</option>
+
+<option value="🐱">
+🐱 Cat
+</option>
+
+<option value="🐶">
+🐶 Dog
+</option>
+
+</select>
+
+
+<label class="form-label">
+Frame
+</label>
+
+<select
+id="frame"
+class="form-select mb-3">
+
+<option value="classic">
+Classic
+</option>
+
+<option value="pink">
+Pink
+</option>
+
+<option value="dark">
+Dark
+</option>
+
+<option value="neon">
+Neon
+</option>
+
+</select>
+
+
+<label class="form-label">
+Jumlah Foto
+</label>
+
+<select
+id="photoCount"
+class="form-select mb-3">
+
+<option value="2">
+2 Foto
+</option>
+
+<option value="4" selected>
+4 Foto
+</option>
+
+<option value="6">
+6 Foto
+</option>
+
+<option value="8">
+8 Foto
+</option>
+
+</select>
+
+
+<label class="form-label">
+Nama
+</label>
+
+<input
+id="username"
+class="form-control mb-3"
+maxlength="30"
+placeholder="Nama Anda">
+
+
+<div class="d-grid gap-2">
+
+<button
+id="startBtn"
+class="btn btn-primary btn-lg">
+
+<i class="fa-solid fa-camera"></i>
+
+Mulai Foto
+
+</button>
+
+<button
+id="retakeBtn"
+class="btn btn-warning">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Ambil Ulang
+
+</button>
+
+<button
+id="downloadBtn"
+class="btn btn-success">
+
+<i class="fa-solid fa-download"></i>
+
+Download
+
+</button>
+
+</div>
+
+
+<small class="text-secondary d-block mt-3">
+
+Tips: gunakan pencahayaan yang cukup
+agar foto lebih jelas.
+
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESULT -->
+
+<section id="gallery" class="py-5">
+
+<div class="container">
+
+<h2 class="section-title text-center">
+Hasil Photostrip
+</h2>
+
+<div
+id="result"
+class="text-center empty-result">
+
+<i class="fa-regular fa-images"></i>
+
+<p>
+Belum ada hasil foto.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about" class="py-5">
+
+<div class="container">
+
+<div class="about-card">
+
+<div class="row g-4">
+
+<div class="col-lg-7">
+
+<h2 class="section-title">
+Tentang Proyek
+</h2>
+
+<p>
+
+Photobooth Studio Pro adalah aplikasi
+web untuk tugas kuliah yang memanfaatkan
+HTML5, CSS3, JavaScript, Canvas API,
+dan WebRTC.
+
+</p>
+
+<p class="mb-0">
+
+Aplikasi dapat mengambil foto dari kamera,
+menerapkan filter dan sticker, menyusun
+photostrip, serta mengunduh hasil sebagai PNG.
+
+</p>
+
+</div>
+
+
+<div class="col-lg-5">
+
+<div class="feature-list">
+
+<div>
+<i class="fa-solid fa-camera"></i>
+Live Camera
+</div>
+
+<div>
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+Filter & Sticker
+</div>
+
+<div>
+<i class="fa-solid fa-images"></i>
+Photostrip
+</div>
+
+<div>
+<i class="fa-solid fa-download"></i>
+Download PNG
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MODAL -->
+
+<div
+class="modal fade"
+id="previewModal"
+tabindex="-1">
+
+<div class="modal-dialog modal-lg modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Preview Hasil
+</h5>
+
+<button
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body text-center">
+
+<img
+id="previewImage"
+class="img-fluid rounded"
+alt="Preview">
+
+</div>
+
+<div class="modal-footer">
+
+<button
+id="saveImage"
+class="btn btn-success">
+
+<i class="fa-solid fa-download"></i>
+
+Download
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CANVAS -->
+
+<canvas
+id="canvas"
+hidden>
+</canvas>
+
+
+<!-- FOOTER -->
+
+<footer class="py-4 text-center">
+
+<div class="container">
+
+<p class="mb-0">
+
+© 2026 Photobooth Studio Pro
+
+<br>
+
+Tugas Kuliah
+
+</p>
+
+</div>
+
+</footer>
+
+
+<!-- BOOTSTRAP -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<script>
+
+/* =====================================
+   PHOTObooth Studio Pro
+   JAVASCRIPT
+===================================== */
+
+
+const video =
+document.getElementById("video");
+
+const canvas =
+document.getElementById("canvas");
+
+const ctx =
+canvas.getContext("2d");
+
+
+const filterEl =
+document.getElementById("filter");
+
+const stickerEl =
+document.getElementById("sticker");
+
+const frameEl =
+document.getElementById("frame");
+
+const countEl =
+document.getElementById("photoCount");
+
+const usernameEl =
+document.getElementById("username");
+
+
+const startBtn =
+document.getElementById("startBtn");
+
+const retakeBtn =
+document.getElementById("retakeBtn");
+
+const downloadBtn =
+document.getElementById("downloadBtn");
+
+
+const countdownEl =
+document.getElementById("countdown");
+
+const flashEl =
+document.getElementById("flash");
+
+
+const resultEl =
+document.getElementById("result");
+
+const previewImage =
+document.getElementById("previewImage");
+
+const statusEl =
+document.getElementById("cameraStatus");
+
+const cameraStatus =
+document.querySelector(".camera-status");
+
+
+let stream = null;
+
+let photos = [];
+
+let finalImage = null;
+
+let working = false;
+
+
+/* =====================================
+   WAIT
+===================================== */
+
+function wait(ms){
+
+    return new Promise(
+        resolve => setTimeout(resolve,ms)
+    );
+
+}
+
+
+/* =====================================
+   CAMERA
+===================================== */
+
+async function startCamera(){
+
+    if(
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+    ){
+
+        statusEl.textContent =
+        "Browser tidak mendukung kamera";
+
+        alert(
+        "Browser tidak mendukung akses kamera."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        stream =
+        await navigator.mediaDevices.getUserMedia({
+
+            video:{
+                width:{ideal:1280},
+                height:{ideal:720},
+                facingMode:"user"
+            },
+
+            audio:false
+
+        });
+
+
+        video.srcObject = stream;
+
+
+        await new Promise(resolve=>{
+
+            if(video.readyState >= 1){
+
+                resolve();
+
+            }else{
+
+                video.onloadedmetadata =
+                resolve;
+
+            }
+
+        });
+
+
+        await video.play();
+
+
+        statusEl.textContent =
+        "Kamera siap";
+
+
+        cameraStatus.classList.add(
+            "ready"
+        );
+
+
+    }catch(error){
+
+        console.error(error);
+
+        statusEl.textContent =
+        "Akses kamera ditolak";
+
+
+        alert(
+        "Kamera tidak bisa digunakan.\n\n" +
+        "Pastikan izin kamera browser sudah diizinkan."
+        );
+
+    }
+
+}
+
+
+startCamera();
+
+
+/* =====================================
+   FILTER
+===================================== */
+
+filterEl.addEventListener(
+"change",
+()=>{
+
+    video.style.filter =
+    filterEl.value;
+
+});
+
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+async function countdown(){
+
+    for(
+        let number=3;
+        number>=1;
+        number--
+    ){
+
+        countdownEl.textContent =
+        number;
+
+        await wait(800);
+
+    }
+
+
+    countdownEl.textContent="";
+
+}
+
+
+/* =====================================
+   FLASH
+===================================== */
+
+function showFlash(){
+
+    flashEl.classList.remove(
+        "active"
+    );
+
+    void flashEl.offsetWidth;
+
+    flashEl.classList.add(
+        "active"
+    );
+
+}
+
+
+/* =====================================
+   STICKER
+===================================== */
+
+function drawSticker(
+    context,
+    width
+){
+
+    const sticker =
+    stickerEl.value;
+
+
+    if(!sticker){
+        return;
+    }
+
+
+    context.save();
+
+
+    context.font =
+    Math.max(
+        50,
+        Math.round(width * .10)
+    ) +
+    'px Arial';
+
+
+    context.textAlign =
+    "right";
+
+
+    context.textBaseline =
+    "top";
+
+
+    context.fillText(
+        sticker,
+        width - 30,
+        25
+    );
+
+
+    context.restore();
+
+}
+
+
+/* =====================================
+   CAPTURE PHOTO
+===================================== */
+
+function capturePhoto(){
+
+    if(
+        !video.videoWidth ||
+        !video.videoHeight
+    ){
+
+        throw new Error(
+            "Video belum siap."
+        );
+
+    }
+
+
+    canvas.width =
+    video.videoWidth;
+
+    canvas.height =
+    video.videoHeight;
+
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    /*
+       Mirror gambar agar hasil foto
+       mengikuti tampilan kamera.
+    */
+
+    ctx.save();
+
+
+    ctx.filter =
+    filterEl.value === "none"
+    ?
+    "none"
+    :
+    filterEl.value;
+
+
+    ctx.translate(
+        canvas.width,
+        0
+    );
+
+
+    ctx.scale(-1,1);
+
+
+    ctx.drawImage(
+        video,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    ctx.restore();
+
+
+    drawSticker(
+        ctx,
+        canvas.width
+    );
+
+
+    photos.push(
+        canvas.toDataURL(
+            "image/jpeg",
+            .95
+        )
+    );
+
+
+    showFlash();
+
+}
+
+
+/* =====================================
+   FRAME STYLE
+===================================== */
+
+function getFrameStyle(name){
+
+    if(name === "pink"){
+
+        return{
+            bg:"#ffd6eb",
+            fg:"#5b1238",
+            border:"#ff4fa3"
+        };
+
+    }
+
+
+    if(name === "dark"){
+
+        return{
+            bg:"#11121b",
+            fg:"#ffffff",
+            border:"#333333"
+        };
+
+    }
+
+
+    if(name === "neon"){
+
+        return{
+            bg:"#18002c",
+            fg:"#ffffff",
+            border:"#00d9ff"
+        };
+
+    }
+
+
+    return{
+
+        bg:"#ffffff",
+        fg:"#111111",
+        border:"#dddddd"
+
+    };
+
+}
+
+
+/* =====================================
+   LOAD IMAGE
+===================================== */
+
+function loadImage(src){
+
+    return new Promise(
+        (resolve,reject)=>{
+
+            const img =
+            new Image();
+
+
+            img.onload =
+            ()=>resolve(img);
+
+
+            img.onerror =
+            reject;
+
+
+            img.src = src;
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   CREATE PHOTO STRIP
+===================================== */
+
+async function createPhotoStrip(){
+
+    const style =
+    getFrameStyle(
+        frameEl.value
+    );
+
+
+    const output =
+    document.createElement(
+        "canvas"
+    );
+
+
+    const context =
+    output.getContext("2d");
+
+
+    const width = 700;
+
+    const photoHeight = 245;
+
+    const padding = 35;
+
+    const header = 80;
+
+    const footer = 80;
+
+
+    output.width =
+    width;
+
+
+    output.height =
+    header +
+    photos.length *
+    (photoHeight + 15) +
+    footer;
+
+
+    /*
+       Background
+    */
+
+    context.fillStyle =
+    style.bg;
+
+
+    context.fillRect(
+        0,
+        0,
+        output.width,
+        output.height
+    );
+
+
+    /*
+       Judul
+    */
+
+    context.fillStyle =
+    style.fg;
+
+
+    context.textAlign =
+    "center";
+
+
+    context.font =
+    "700 30px Arial";
+
+
+    context.fillText(
+        "PHOTOBOOTH STUDIO",
+        width / 2,
+        50
+    );
+
+
+    let y = header;
+
+
+    /*
+       Masukkan semua foto
+    */
+
+    for(
+        const photo of photos
+    ){
+
+        const img =
+        await loadImage(photo);
+
+
+        const boxWidth =
+        width -
+        padding * 2;
+
+
+        /*
+           Crop gambar agar memenuhi
+           frame tanpa distorsi.
+        */
+
+        const scale =
+        Math.max(
+            boxWidth / img.width,
+            photoHeight / img.height
+        );
+
+
+        const cropWidth =
+        boxWidth / scale;
+
+
+        const cropHeight =
+        photoHeight / scale;
+
+
+        const sx =
+        (img.width - cropWidth) / 2;
+
+
+        const sy =
+        (img.height - cropHeight) / 2;
+
+
+        context.save();
+
+
+        context.beginPath();
+
+
+        context.roundRect(
+            padding,
+            y,
+            boxWidth,
+            photoHeight,
+            14
+        );
+
+
+        context.clip();
+
+
+        context.drawImage(
+
+            img,
+
+            sx,
+            sy,
+            cropWidth,
+            cropHeight,
+
+            padding,
+            y,
+            boxWidth,
+            photoHeight
+
+        );
+
+
+        context.restore();
+
+
+        y +=
+        photoHeight + 15;
+
+    }
+
+
+    /*
+       Nama
+    */
+
+    const username =
+    usernameEl.value.trim();
+
+
+    context.fillStyle =
+    style.fg;
+
+
+    context.font =
+    "500 20px Arial";
+
+
+    if(username){
+
+        context.fillText(
+            username,
+            width / 2,
+            output.height - 45
+        );
+
+    }
+
+
+    /*
+       Footer
+    */
+
+    context.font =
+    "14px Arial";
+
+
+    context.fillText(
+        "Create Your Memories",
+        width / 2,
+        output.height - 18
+    );
+
+
+    /*
+       Border
+    */
+
+    context.strokeStyle =
+    style.border;
+
+
+    context.lineWidth = 5;
+
+
+    context.strokeRect(
+        8,
+        8,
+        width - 16,
+        output.height - 16
+    );
+
+
+    /*
+       Simpan hasil
+    */
+
+    finalImage =
+    output.toDataURL(
+        "image/png"
+    );
+
+
+    localStorage.setItem(
+        "photoboothLast",
+        finalImage
+    );
+
+
+    showResult();
+
+}
+
+
+/* =====================================
+   SHOW RESULT
+===================================== */
+
+function showResult(){
+
+    resultEl.innerHTML = `
+
+        <div class="photo-strip">
+
+            <img
+                src="${finalImage}"
+                alt="Photostrip">
+
+            <div class="result-actions d-grid gap-2">
+
+                <button
+                    id="previewBtn"
+                    class="btn btn-primary">
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Preview
+
+                </button>
+
+
+                <button
+                    id="downloadResult"
+                    class="btn btn-success">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download PNG
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    previewImage.src =
+    finalImage;
+
+
+    document
+    .getElementById("downloadResult")
+    .onclick =
+    downloadPhoto;
+
+
+    document
+    .getElementById("previewBtn")
+    .onclick = ()=>{
+
+        const modal =
+        new bootstrap.Modal(
+            document.getElementById(
+                "previewModal"
+            )
+        );
+
+
+        modal.show();
+
+    };
+
+
+    document
+    .getElementById("gallery")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================
+   DOWNLOAD
+===================================== */
+
+function downloadPhoto(){
+
+    if(!finalImage){
+
+        alert(
+            "Belum ada hasil foto."
+        );
+
+        return;
+
+    }
+
+
+    const link =
+    document.createElement("a");
+
+
+    link.href =
+    finalImage;
+
+
+    link.download =
+    "photobooth-" +
+    Date.now() +
+    ".png";
+
+
+    document.body.appendChild(
+        link
+    );
+
+
+    link.click();
+
+
+    link.remove();
+
+}
+
+
+/* =====================================
+   START SESSION
+===================================== */
+
+startBtn.addEventListener(
+"click",
+async()=>{
+
+    if(working){
+        return;
+    }
+
+
+    if(
+        !stream ||
+        video.readyState < 2
+    ){
+
+        alert(
+            "Kamera belum siap."
+        );
+
+        return;
+
+    }
+
+
+    working = true;
+
+
+    startBtn.disabled =
+    true;
+
+
+    retakeBtn.disabled =
+    true;
+
+
+    photos = [];
+
+
+    startBtn.innerHTML = `
+
+        <span
+            class="spinner-border
+            spinner-border-sm">
+        </span>
+
+        Memotret...
+
+    `;
+
+
+    try{
+
+        const total =
+        Number(
+            countEl.value
+        );
+
+
+        for(
+            let i=0;
+            i<total;
+            i++
+        ){
+
+            await countdown();
+
+
+            capturePhoto();
+
+
+            await wait(700);
+
+        }
+
+
+        await createPhotoStrip();
+
+
+    }catch(error){
+
+        console.error(error);
+
+
+        alert(
+            "Terjadi kesalahan saat mengambil foto."
+        );
+
+
+    }finally{
+
+        working = false;
+
+
+        startBtn.disabled =
+        false;
+
+
+        retakeBtn.disabled =
+        false;
+
+
+        startBtn.innerHTML = `
+
+            <i class="fa-solid fa-camera"></i>
+
+            Mulai Foto
+
+        `;
+
+    }
+
+});
+
+
+/* =====================================
+   RETAKE
+===================================== */
+
+retakeBtn.addEventListener(
+"click",
+()=>{
+
+    photos = [];
+
+    finalImage = null;
+
+
+    resultEl.innerHTML = `
+
+        <div class="empty-result">
+
+            <i
+                class="fa-regular
+                fa-images">
+            </i>
+
+            <p>
+                Belum ada hasil foto.
+            </p>
+
+        </div>
+
+    `;
+
+});
+
+
+/* =====================================
+   DOWNLOAD BUTTON
+===================================== */
+
+downloadBtn.addEventListener(
+"click",
+downloadPhoto
+);
+
+
+/* =====================================
+   SAVE IMAGE BUTTON
+===================================== */
+
+document
+.getElementById("saveImage")
+.addEventListener(
+    "click",
+    downloadPhoto
+);
+
+
+/* =====================================
+   STOP CAMERA
+===================================== */
+
+window.addEventListener(
+"beforeunload",
+()=>{
+
+    if(stream){
+
+        stream
+        .getTracks()
+        .forEach(
+            track =>
+            track.stop()
+        );
+
+    }
+
+});
+
+
+/* =====================================
+   LOAD LAST PHOTO
+===================================== */
+
+const savedPhoto =
+localStorage.getItem(
+    "photoboothLast"
+);
+
+
+if(savedPhoto){
+
+    finalImage =
+    savedPhoto;
+
+    showResult();
+
+}
+
+</script>
+
+</body>
+</html>
